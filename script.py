@@ -1,16 +1,16 @@
 import os
 
-fail = "index.html"
-
-if os.path.exists(fail):
-    print("Fail HTML wujud")
-    
-    with open(fail,'r') as f:
-        content = f.read()
-        
-        if "alert(" in content:
-            print("Fungsi alert dijumpai")
-        else:
-            print("Tiada fungsi alert")
+# Semak kewujudan fail index.html
+if os.path.exists("index.html"):
+    print("Fail index.html wujud")
 else:
-    print("Fail tidak wujud")
+    print("Fail index.html TIDAK wujud")
+
+# Semak fungsi alert dalam HTML
+with open("index.html", "r") as file:
+    content = file.read()
+
+if "alert(" in content:
+    print("Fungsi alert() ditemui")
+else:
+    print("Fungsi alert() tidak ditemui")
